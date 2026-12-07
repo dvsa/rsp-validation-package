@@ -25,23 +25,25 @@ jobs:
 
 
   test:
-    uses: dvsa/.github/.github/workflows/nodejs-test.yaml@v4.0.1
+    uses: dvsa/.github/.github/workflows/nodejs-test.yaml@v7
     with:
-      node-version: '20.x'
+      node-version: 24.x
+      npm-version: 11.x
 
   security:
-    uses: dvsa/.github/.github/workflows/nodejs-security.yaml@v4.0.1
+    uses: dvsa/.github/.github/workflows/nodejs-security.yaml@v7
     with:
       args: --all-projects
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
   build:
-    uses: dvsa/.github/.github/workflows/nodejs-build.yaml@v4.0.1
+    uses: dvsa/.github/.github/workflows/nodejs-build.yaml@v7
     if: ${{ needs.release-please.outputs.releases_created }}
     needs: [ release-please, test, security ]
     with:
-      node-version: '20.x'
+      node-version: 24.x
+      npm-version: 11.x
       upload-artifact: true
       build-folder: package
       build-folder-path: dist
@@ -51,9 +53,9 @@ jobs:
   publish:
     needs: [release-please, test, security, build]
     if: ${{ needs.release-please.outputs.releases_created }}
-    uses: dvsa/.github/.github/workflows/nodejs-publish.yaml@v4.0.1
+    uses: dvsa/.github/.github/workflows/nodejs-publish.yaml@v7
     with:
-      node-version: '20.x'
+      node-version: 24.x
       download-artifact: true
       build-folder: package
       build-folder-path: dist

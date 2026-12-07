@@ -4,7 +4,8 @@
   "description": "Validation package for Roadside Payments",
   "main": "dist/index.js",
   "engine": {
-    "node": "20.x"
+    "node": "24.x",
+    "npm": "11.x"
   },
   "scripts": {
     "test": "mocha --require @babel/register src/**/*.unit.js",
@@ -25,19 +26,17 @@
   "author": "Driver and Vehicle Standards Agency",
   "license": "MIT",
   "dependencies": {
-    "joi": "^17.8.3"
+    "joi": "^18.3.2"
   },
   "devDependencies": {
-    "@babel/cli": "^7.21.0",
-    "@babel/core": "^7.21.0",
-    "@babel/eslint-parser": "^7.19.1",
-    "babel-loader": "^9.1.2",
-    "@babel/preset-env": "^7.20.2",
-    "@babel/register": "^7.21.0",
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/register": "^8.1.5",
     "eslint": "^8.35.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.27.5",
-    "expect": "^29.4.3",
-    "mocha": "^10.2.0"
+    "expect": "^30.5.2",
+    "mocha": "^12.0.3"
   }
 }
