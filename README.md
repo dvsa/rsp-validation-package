@@ -1,7 +1,7 @@
 # Roadside Payments Validation Package
 
 ## Description
-An NPMJS package for centralised validation required by RSP. This package is built on Node.JS version 16.17.
+An NPMJS package for centralised validation required by RSP. This package is built on Node.JS v24.
 
 This package is also available at: https://www.npmjs.com/package/@dvsa/rsp-validation
 
@@ -13,7 +13,7 @@ If using Node.JS:
 ## Instructions for running locally
 ### Set correct Node.JS version
 
-    nvm use 16.17
+    nvm use
 
 ### Install required dependencies
 
