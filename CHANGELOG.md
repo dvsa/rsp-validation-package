@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.0](https://github.com/dvsa/rsp-validation-package/compare/v4.0.4...v4.1.0) (2026-12-08)
+
+
+### Features
+
+* add codeowners ([#65](https://github.com/dvsa/rsp-validation-package/issues/65)) ([dc009c3](https://github.com/dvsa/rsp-validation-package/commit/dc009c34b9eec9a13c5836e45e9bf9715eeb3af9))
+
+
+### Bug Fixes
+
+* add pr title check to ensure release please pr are opened ([#67](https://github.com/dvsa/rsp-validation-package/issues/67)) ([c67e4a4](https://github.com/dvsa/rsp-validation-package/commit/c67e4a4d1d4172e63d735d4b6215fdd0d8bb87d8))
+
 ## [4.0.4](https://github.com/dvsa/rsp-validation-package/compare/v4.0.2...v4.0.4) (2024-09-11)
 
 
