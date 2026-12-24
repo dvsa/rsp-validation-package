@@ -4,8 +4,5 @@ npm-debug.log
 .github
 src
 test
-.babelrc
-.eslintrc
 .nvmrc
 package-lock.json
-dist/**/*.unit.js

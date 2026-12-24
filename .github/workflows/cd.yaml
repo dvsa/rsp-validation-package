@@ -1,0 +1,68 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run unit tests
+    uses: dvsa/.github/.github/workflows/nodejs-test.yaml@v7
+    with:
+      node-version: 24.x
+      npm-version: 11.x
+
+  security:
+    name: Scan dependencies with Snyk
+    uses: dvsa/.github/.github/workflows/nodejs-security.yaml@v7
+    with:
+      args: --severity-threshold=high
+    secrets:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+  build:
+    name: Type-check and build package
+    needs: [test, security]
+    uses: dvsa/.github/.github/workflows/nodejs-build.yaml@v7
+    with:
+      node-version: 24.x
+      npm-version: 11.x
+      upload-artifact: true
+      build-folder: package
+      build-folder-path: dist
+      retention-days: 3
+      build-command: npm run check:build
+
+  release-please:
+    name: Create or Update release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      release_created: ${{ steps.release.outputs.release_created }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          release-type: node
+
+  publish:
+    name: Publish package to npm
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    uses: dvsa/.github/.github/workflows/nodejs-publish.yaml@v7
+    with:
+      node-version: 24.x
+      download-artifact: true
+      build-folder: package
+      build-folder-path: dist
+      args: "--access=public"
+    secrets:
+      NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}

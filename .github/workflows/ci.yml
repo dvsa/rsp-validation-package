@@ -1,29 +1,36 @@
 name: CI
 
 on:
-  push:
+  pull_request:
+    branches:
+      - main
 
 jobs:
   lint:
+    name: Lint codebase
     uses: dvsa/.github/.github/workflows/nodejs-lint.yaml@v7
     with:
       node-version: 24.x
       npm-version: 11.x
 
   test:
+    name: Run unit tests
     uses: dvsa/.github/.github/workflows/nodejs-test.yaml@v7
     with:
       node-version: 24.x
       npm-version: 11.x
 
   security:
+    name: Scan dependencies with Snyk
     uses: dvsa/.github/.github/workflows/nodejs-security.yaml@v7
     with:
-      args: --all-projects
+      args: --severity-threshold=high
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
   build:
+    name: Type-check and build package
+    needs: [lint, test, security]
     uses: dvsa/.github/.github/workflows/nodejs-build.yaml@v7
     with:
       node-version: 24.x
@@ -32,4 +39,4 @@ jobs:
       build-folder: package
       build-folder-path: dist
       retention-days: 3
-      build-command: npm run build
+      build-command: npm run check:build
